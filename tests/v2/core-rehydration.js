@@ -1,5 +1,6 @@
 import {
 	html,
+	css,
 	id,
 	node,
 	text,
@@ -17,6 +18,18 @@ import QUnit from 'qunit';
 
 QUnit.module("v2", () => {
 	QUnit.module('html`` rehydration engine', () => {
+
+		QUnit.test("preserves component styles in dehydrated page markup", assert => {
+			const component = html`<div>${css`.widget { color: red; }`}<span class="widget">Hello</span></div>`;
+			dehydrate(component);
+			const page = html`<html><head><title>Page</title></head><body>${component}</body></html>`;
+
+			assert.equal(
+				page.outerHTML,
+				'<html><head><title>Page</title></head><body><div wirejs-data="{}"><style>.widget { color: red; }</style><span class="widget">Hello</span></div></body></html>',
+				'the serialized page contains the component stylesheet'
+			);
+		});
 
 		QUnit.test("can dehydrate default text property values into attributes", assert => {
 			const t = html`<div>Hello, ${text('name', 'person')}!</div>`;

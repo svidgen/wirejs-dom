@@ -43,7 +43,6 @@ export function html<T extends ReadonlyArray<unknown>>(
 	// then, the `builder?.f` check below can go away, as the swap will just
 	// act like a "normal" attribute replacement without the `id` accessor.
 	const adjustedBuilders: (
-		| HTMLStyleElement
 		| { id: string;
 			toString(): string;
 			handler: () => any; }
@@ -74,12 +73,6 @@ export function html<T extends ReadonlyArray<unknown>>(
 					ph.parentNode?.removeChild(ph);
 				}
 			};
-		} else if (b instanceof HTMLStyleElement) {
-			document.head.appendChild(b);
-			return {
-				id: null,
-				toString() { return '' },
-			}
 		} else if (b instanceof Node) {
 			const phId = randomId();
 			return {
